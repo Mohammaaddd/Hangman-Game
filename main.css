@@ -13,7 +13,9 @@ body {
 
 .container {
   margin: 20px auto;
-  width: 1000px;
+  max-width: 1000px;
+  width: 95%;
+  padding: 10px;
 }
 
 .row {
@@ -56,7 +58,7 @@ hr {
   border-bottom: var(--thickness) solid var(--draw-color);
   position: relative;
   margin: auto;
-  left: -60px;
+  left: 0;
   display: none;
 }
 
@@ -218,18 +220,27 @@ hr {
 }
 
 .letters .letter-box {
-  width: 55px;
-  height: 55px;
+  width: 50px;
+  height: 50px;
   display: inline-block;
   background-color: #009688;
   color: #fff;
-  font-size: #fff;
+  font-size: 24px;
   margin-right: 10px;
-  line-height: 55px;
+  line-height: 50px;
   text-transform: uppercase;
   font-weight: bold;
   cursor: pointer;
   margin-bottom: 10px;
+  border-radius: 8px;
+}
+
+.letter-box {
+  transition: 0.2s;
+}
+
+.letter-box:active {
+  transform: scale(0.9);
 }
 
 .letters .letter-box.clicked {
@@ -280,7 +291,7 @@ hr {
 
 .popup {
   position: fixed;
-  background-color: #009688;
+  background-color: rgba(00, 150, 136, 0.5);
   padding: 100px 20px;
   width: 80%;
   top: 10%;
@@ -289,4 +300,33 @@ hr {
   font-size: 40px;
   border: 1px solid #ccc;
   color: #fff;
+}
+
+@media (max-width: 768px) {
+  .row {
+    flex-direction: column;
+    gap: 20px;
+  }
+  .hangman-draw {
+    height: auto;
+  }
+
+  .letters .letter-box {
+    width: 40px;
+    height: 40px;
+    line-height: 40px;
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 600px) {
+  .game-info {
+    flex-direction: column;
+    text-align: center;
+    gap: 10px;
+  }
+
+  .game-info .category {
+    text-align: center;
+  }
 }

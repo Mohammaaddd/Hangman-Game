@@ -53,7 +53,7 @@ const words = {
     "Persona",
     "Celeste",
     "Megaman",
-    "Ahatintime",
+    "A hat in time",
     "Donkey Kong",
   ],
   countries: ["Syria", "Palestine", "Yemen", "Egypt", "Bahrain", "Qatar"],
