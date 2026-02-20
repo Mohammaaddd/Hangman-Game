@@ -1,6 +1,28 @@
 // Letters
 const letters = "abcdefghijklmnopqrstuvwxyz";
 
+//dark mode
+const toggleButton = document.querySelector(".theme-toggle");
+
+//load saved theme
+if (localStorage.getItem("theme") === "dark") {
+  document.body.classList.add("dark");
+  if (toggleButton) toggleButton.textContent = "Light";
+}
+
+//toggle theme
+toggleButton.addEventListener("click", () => {
+  document.body.classList.toggle("dark");
+
+  if (document.body.classList.contains("dark")) {
+    toggleButton.textContent = "Light";
+    localStorage.setItem("theme", "dark");
+  } else {
+    toggleButton.textContent = "Dark";
+    localStorage.setItem("theme", "light");
+  }
+});
+
 //Get Array From Letters
 let lettersArray = Array.from(letters);
 
@@ -55,8 +77,19 @@ const words = {
     "Megaman",
     "A hat in time",
     "Donkey Kong",
+    "Overwatch",
+    "Omori",
+    "Sonic",
   ],
-  countries: ["Syria", "Palestine", "Yemen", "Egypt", "Bahrain", "Qatar"],
+  countries: [
+    "Syria",
+    "Palestine",
+    "Yemen",
+    "Egypt",
+    "Bahrain",
+    "Qatar",
+    "United States",
+  ],
 };
 
 //get random property
@@ -159,6 +192,21 @@ document.addEventListener("click", (e) => {
     } else {
       //play correct sound
       document.getElementById("success").play();
+
+      //check if the player won
+      let allFilled = true;
+      guessSpans.forEach((span) => {
+        if (span.innerHTML === "" && !span.classList.contains("with-space")) {
+          allFilled = false;
+        }
+      });
+
+      if (allFilled) {
+        lettersCantainer.classList.add("finished");
+        document.getElementById("victory").play();
+        document.getElementById("victory").volume = 0.1;
+        winGame();
+      }
     }
   }
 });
@@ -166,19 +214,53 @@ document.addEventListener("click", (e) => {
 //end game func
 function endGame() {
   //create popup div
-  let div = document.createElement("div");
+  const popup = document.createElement("div");
 
   //create text
   let divText = document.createTextNode(
     `Game Over, The Word Is ${randomValueValue.toUpperCase()}`,
   );
 
+  //retry button
+  const retryButton = document.createElement("button");
+  retryButton.textContent = "Retry";
+  retryButton.className = "retry-button";
+
+  //restart game
+  retryButton.addEventListener("click", () => {
+    location.reload();
+  });
+
   //append text to div
-  div.appendChild(divText);
+  popup.appendChild(divText);
+  popup.appendChild(retryButton);
 
   //add class to div
-  div.className = "popup";
+  popup.className = "popup";
 
   //append to body
-  document.body.appendChild(div);
+  document.body.appendChild(popup);
+}
+
+function winGame() {
+  //create popup
+  const popup = document.createElement("div");
+  popup.className = "popup win";
+
+  //text
+  const text = document.createElement("p");
+  text.textContent = "YOU WIN!";
+
+  //play again button
+  const playAgainButton = document.createElement("button");
+  playAgainButton.textContent = "Play Again";
+  playAgainButton.className = "retry-button";
+
+  playAgainButton.addEventListener("click", () => {
+    location.reload();
+  });
+
+  popup.appendChild(text);
+  popup.appendChild(playAgainButton);
+  document.body.appendChild(popup);
 }

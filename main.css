@@ -4,11 +4,21 @@
 
 body {
   font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  transition:
+    background 0.3s,
+    color 0.3s;
 }
 
 :root {
   --thickness: 4px;
-  --draw-color: #222;
+
+  --bg-color: #f5f7fa;
+  --box-bg: #ffffff;
+  --text-color: #222;
+  --letter-bg: #009688;
+  --letter-text: #ffffff;
 }
 
 .container {
@@ -47,7 +57,7 @@ hr {
 
 .hangman-draw {
   flex: 1;
-  background-color: #f8f8f8;
+  background-color: var(--box-bg);
   padding: 20px;
   height: 324px;
 }
@@ -55,7 +65,7 @@ hr {
 .hangman-draw .the-draw {
   width: 60px;
   height: 280px;
-  border-bottom: var(--thickness) solid var(--draw-color);
+  border-bottom: var(--thickness) solid var(--text-color);
   position: relative;
   margin: auto;
   left: 0;
@@ -66,7 +76,7 @@ hr {
   content: "";
   position: absolute;
   width: var(--thickness);
-  background-color: var(--draw-color);
+  background-color: var(--text-color);
   height: 100%;
   left: 50%;
   margin-left: -2px;
@@ -81,7 +91,7 @@ hr {
   content: "";
   position: absolute;
   height: var(--thickness);
-  background-color: var(--draw-color);
+  background-color: var(--text-color);
   width: 100px;
   left: 30px;
   top: 15px;
@@ -92,7 +102,7 @@ hr {
   position: absolute;
   width: var(--thickness);
   height: 30px;
-  background-color: var(--draw-color);
+  background-color: var(--text-color);
   left: 130px;
   top: 15px;
 }
@@ -104,7 +114,7 @@ hr {
   position: absolute;
   left: 95px;
   top: 45px;
-  border: var(--thickness) dashed var(--draw-color);
+  border: var(--thickness) dashed var(--text-color);
   display: none;
 }
 
@@ -112,7 +122,7 @@ hr {
   width: 50px;
   height: 50px;
   border-radius: 50%;
-  border: var(--thickness) solid var(--draw-color);
+  border: var(--thickness) solid var(--text-color);
   position: absolute;
   left: 105px;
   top: 55px;
@@ -122,7 +132,7 @@ hr {
 .hangman-draw .the-man .body {
   width: var(--thickness);
   height: 120px;
-  background-color: var(--draw-color);
+  background-color: var(--text-color);
   position: absolute;
   left: 130px;
   top: 105px;
@@ -148,7 +158,7 @@ hr {
   content: "";
   height: var(--thickness);
   width: 50px;
-  background-color: var(--draw-color);
+  background-color: var(--text-color);
   position: absolute;
   top: 140px;
 }
@@ -172,7 +182,7 @@ hr {
   content: "";
   height: var(--thickness);
   width: 50px;
-  background-color: var(--draw-color);
+  background-color: var(--text-color);
   position: absolute;
   top: 235px;
 }
@@ -223,8 +233,10 @@ hr {
   width: 50px;
   height: 50px;
   display: inline-block;
-  background-color: #009688;
-  color: #fff;
+  /* background-color: #009688;
+  color: #fff; */
+  background-color: var(--letter-bg);
+  color: var(--letter-text);
   font-size: 24px;
   margin-right: 10px;
   line-height: 50px;
@@ -245,13 +257,13 @@ hr {
 
 .letters .letter-box.clicked {
   pointer-events: none;
-  background-color: var(--draw-color);
+  background-color: var(--text-color);
   opacity: 0.2;
 }
 
 .letters-guess {
   margin: 10px auto;
-  background-color: #f8f8f8;
+  background-color: var(--box-bg);
   padding: 20px;
   display: flex;
   justify-content: center;
@@ -268,8 +280,9 @@ hr {
   text-transform: uppercase;
   font-weight: bold;
   background-color: #fdfdfd;
-  border-bottom: 3px solid var(--draw-color);
+  border-bottom: 3px solid var(--text-color);
   transition: 0.3s;
+  color: black;
 }
 
 .letters-guess span.with-space {
@@ -282,7 +295,7 @@ hr {
   content: "";
   width: 20px;
   height: 4px;
-  background-color: var(--draw-color);
+  background-color: var(--text-color);
   position: absolute;
   left: 50%;
   top: 50%;
@@ -291,6 +304,9 @@ hr {
 
 .popup {
   position: fixed;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   background-color: rgba(00, 150, 136, 0.5);
   padding: 100px 20px;
   width: 80%;
@@ -316,6 +332,8 @@ hr {
     height: 40px;
     line-height: 40px;
     font-size: 14px;
+    background-color: var(--letter-bg);
+    color: var(--letter-text);
   }
 }
 
@@ -329,4 +347,54 @@ hr {
   .game-info .category {
     text-align: center;
   }
+}
+
+/* dark mode*/
+body.dark {
+  --bg-color: #0f172a;
+  --box-bg: #1e293b;
+  --draw-color: #ffffff;
+  --text-color: #ffffff;
+  --letter-bg: #334155;
+  --letter-text: #ffffff;
+}
+
+.theme-toggle {
+  background: none;
+  border: 2px solid var(--text-color);
+  padding: 6px 12px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 16px;
+  margin-left: 10px;
+  transition: 0.3s;
+}
+
+.theme-toggle:hover {
+  opacity: 0.7;
+}
+
+.retry-button {
+  width: 100px;
+  margin-top: 20px;
+  padding: 10px 20px;
+  font-size: 18px;
+  border: none;
+  border-radius: 8px;
+  background-color: var(--letter-bg);
+  color: var(--letter-text);
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.retry-btn:hover {
+  transform: scale(1.05);
+}
+
+.retry-btn:active {
+  transform: scale(0.95);
+}
+
+.popup.win {
+  background-color: rgba(76, 175, 80, 0.5);
 }
